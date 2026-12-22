@@ -1,0 +1,17 @@
+﻿.heightAdder {
+    height: 3000px;
+}
+
+/*----- Clearfix: Force an Element not to collapse -----*/
+.clearfix:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/*----- Static-site fixes (2026-11-10) -----*/
+/* width/height attributes were added to images to stop layout shift; keep them responsive */
+/* (.img-fluid already has height:auto; avatars keep their fixed theme sizes) */
+img.card-img-top[height] { height: auto; }
+/* contact links were too small to tap comfortably */
+.font-size-1 a[href^="tel:"], .font-size-1 a[href^="mailto:"] { display: inline-block; min-height: 24px; padding: 2px 0; }

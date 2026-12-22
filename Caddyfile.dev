@@ -1,0 +1,17 @@
+# Local preview: caddy run --config Caddyfile.dev  ->  http://localhost:8090
+:8090 {
+	root * site
+	encode gzip
+	# Old ASP.NET site also answered /about/ and /home
+	@trailing path_regexp trailing ^(/.+)/$
+	redir @trailing {re.trailing.1} permanent
+	redir /home / permanent
+	# CSS/JS links carry ?v=YYYYMMDD, so they can be cached for a year
+	@versioned path /css/* /js/*
+	header @versioned Cache-Control "public, max-age=31536000"
+	@media path /images/* /documents/* /favicon.ico
+	header @media Cache-Control "public, max-age=2592000"
+	# Old ASP.NET URLs have no extension: /about -> about.html
+	try_files {path} {path}.html {path}/index.html
+	file_server
+}
