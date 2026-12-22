@@ -1,0 +1,14 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all | sort(false, false, "url") %}
+  {%- set path = p.url | replace(r/(index)?\.html$/, "") %}
+  <url>
+    <loc>https://www.azmanova.com{{ path | urlencode | replace("%2F", "/") }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

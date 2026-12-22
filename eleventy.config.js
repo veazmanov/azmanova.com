@@ -1,9 +1,9 @@
 module.exports = function (eleventyConfig) {
-  for (const asset of ["css", "js", "images", "documents", "favicon.ico", "robots.txt", "sitemap.xml"]) {
+  for (const asset of ["css", "js", "images", "documents", "favicon.ico", "robots.txt"]) {
     eleventyConfig.addPassthroughCopy("site/" + asset);
   }
 
-  eleventyConfig.addGlobalData("assetVersion", "20261110");
+  eleventyConfig.addGlobalData("assetVersion", "20261223");
   eleventyConfig.addGlobalData("layout", "base.njk");
   eleventyConfig.addGlobalData("permalink", "{{ page.filePathStem }}.html");
 

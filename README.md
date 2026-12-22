@@ -21,7 +21,7 @@ instead of running the Eleventy preview server.
 - Edit shared markup in `site/_includes/base.njk`. Page-specific JSON-LD
   lives under `site/_includes/metadata/` at the matching relative path.
 - Eleventy writes `site/about.njk` to `_site/about.html`, served at `/about`.
-  Keep `site/sitemap.xml` up to date when adding or removing pages.
+  `site/sitemap.njk` lists every page automatically.
 - Assets are copied unchanged. Paths are case-sensitive, including
   `/documents/Events/`. Bump `assetVersion` in `eleventy.config.js` after
   CSS or JS changes because Caddy caches those files for a year.
