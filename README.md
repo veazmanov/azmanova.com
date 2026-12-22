@@ -22,6 +22,10 @@ instead of running the Eleventy preview server.
   lives under `site/_includes/metadata/` at the matching relative path.
 - Eleventy writes `site/about.njk` to `_site/about.html`, served at `/about`.
   `site/sitemap.njk` lists every page automatically.
+- Events live in `site/_data/events.json`, newest first. Each entry is
+  listed on `/events` and gets its own page at `/events/<slug>`, built by
+  `site/events/event.njk`. To add an event, copy an entry and give it a
+  unique `slug`; `schema` is its JSON-LD for search engines.
 - Assets are copied unchanged. Paths are case-sensitive, including
   `/documents/Events/`. Bump `assetVersion` in `eleventy.config.js` after
   CSS or JS changes because Caddy caches those files for a year.
