@@ -11,18 +11,22 @@ module.exports = function (eleventyConfig) {
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const utc = (s) => new Date(s + "T00:00:00Z");
 
-  // "17 May" / "14–16 Jul" (short), "Sunday 17 May 2026" / "14–16 July 2023" (long)
+  // short: "17 May", "14–16 Jul"; medium: "17 May 2026"; long: "Sunday 17 May 2026", "14–16 July 2023"
   eleventyConfig.addFilter("eventDate", (start, end, style = "short") => {
     const s = utc(start), e = utc(end || start);
     const M = style === "long" ? LONG : SHORT;
     const dm = (d) => `${d.getUTCDate()} ${M[d.getUTCMonth()]}`;
-    const y = (d) => (style === "long" ? ` ${d.getUTCFullYear()}` : "");
-    if (+s === +e) return style === "long" ? `${DAYS[s.getUTCDay()]} ${dm(s)}${y(s)}` : dm(s);
+    const y = (d) => (style === "short" ? "" : ` ${d.getUTCFullYear()}`);
+    if (+s === +e) return (style === "long" ? `${DAYS[s.getUTCDay()]} ` : "") + dm(s) + y(s);
     if (s.getUTCFullYear() !== e.getUTCFullYear())
       return `${dm(s)} ${s.getUTCFullYear()} – ${dm(e)} ${e.getUTCFullYear()}`;
     if (s.getUTCMonth() === e.getUTCMonth()) return `${s.getUTCDate()}–${dm(e)}${y(e)}`;
     return `${dm(s)} – ${dm(e)}${y(e)}`;
   });
+
+  // The n most recent events, newest first
+  eleventyConfig.addFilter("latestEvents", (events, n) =>
+    [...events].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, n));
 
   // [[year, [events newest first]], ...] with the newest year first
   eleventyConfig.addFilter("eventsByYear", (events) => {

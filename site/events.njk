@@ -22,21 +22,7 @@ section: "events"
         <h2 id="y{{ year }}" class="event-year h5 font-weight-semi-bold">{{ year }}</h2>
         <ol class="list-unstyled mb-0">
             {%- for ev in items %}
-            <li class="event-row">
-                <div class="event-date text-muted">{{ ev.startDate | eventDate(ev.endDate) }}</div>
-                <div>
-                    <a class="event-title font-weight-medium" href="/events/{{ ev.slug }}">{{ ev.title | escape }}</a>
-                    {%- if ev.subtitle %}
-                    <div class="event-subtitle">{{ ev.subtitle | safe }}</div>
-                    {%- endif %}
-                    <div class="event-meta text-muted font-size-1">
-                        <span>{{ ev.type }}</span>
-                        {%- if ev.organizers %}<span>{{ ev.organizers | striptags | safe }}</span>{% endif %}
-                        {%- if ev.location.length %}<span>{{ ev.location | last }}</span>{% endif %}
-                        {%- if ev.video %}<span><span class="fas fa-play-circle mr-1" aria-hidden="true"></span>Video</span>{% endif %}
-                    </div>
-                </div>
-            </li>
+                {%- include "event-row.njk" %}
             {%- endfor %}
         </ol>
     </section>
