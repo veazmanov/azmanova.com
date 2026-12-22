@@ -1,29 +1,34 @@
 # azmanova.com
 
-Static copy of azmanova.com, taken on 2026-11-10 from the old ASP.NET Core
-(Kestrel/Azure) site. Edit the HTML in `site/` directly.
+Eleventy 3 site based on the 2026-11-10 snapshot of the original ASP.NET Core site.
 
-- `site/` is the web root. Pages are `about.html` etc., but every link uses the old
-  extensionless URLs (`/about`), so the server must try `{path}.html`.
-- URLs are case-sensitive: PDFs live in `/documents/Events/` (capital E).
-- Removed from the original: the Azure Application Insights telemetry script.
-- Fixed: 3 event PDF links that 404'd on the live site (`/documents/events/` → `Events`).
-- Lighthouse fixes (2026-11-10): accessible contrast colours (theme greens/greys
-  darkened slightly), labels on icon links and video embeds, zoom allowed, image
-  width/height, JPEGs recompressed (q80), working Popper.js, favicon added.
+## Local development
 
-**Editing CSS or JS?** Caddy caches `/css/*` and `/js/*` for a year, so bump the
-`?v=20261110` query on the links (find-and-replace across `site/`) or visitors
-keep the old file.
+Use Node.js 22 and run `npm ci` after cloning.
 
-## Preview locally
+    npm run dev       # http://localhost:8090 with live reload
+    ./dev.sh --open   # also open the browser
+    npm run build     # generate _site/
 
-    ./dev.sh          # http://localhost:8090
-    ./dev.sh --open   # ...and open it in the browser
+For production URL and cache rules, run `npm run watch` and start
+`caddy run --config Caddyfile.dev --adapter caddyfile` in another terminal
+instead of running the Eleventy preview server.
+
+## Editing
+
+- Edit the Nunjucks pages in `site/`. Front matter controls the title,
+  description, active navigation section, breadcrumbs and optional scripts.
+- Edit shared markup in `site/_includes/base.njk`. Page-specific JSON-LD
+  lives under `site/_includes/metadata/` at the matching relative path.
+- Eleventy writes `site/about.njk` to `_site/about.html`, served at `/about`.
+  Keep `site/sitemap.xml` up to date when adding or removing pages.
+- Assets are copied unchanged. Paths are case-sensitive, including
+  `/documents/Events/`. Bump `assetVersion` in `eleventy.config.js` after
+  CSS or JS changes because Caddy caches those files for a year.
 
 ## Deploy
 
-    ./deploy.sh   # rsyncs site/ to hetzner:~/html/azmanova
+    ./deploy.sh   # builds and syncs _site/ to hetzner:~/html/azmanova
 
 Caddy site block to add to caddy-config:
 

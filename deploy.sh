@@ -12,7 +12,10 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 
 REMOTE_HOST="hetzner"
 REMOTE_DIR="~/html/azmanova"
-SITE_DIR="${SCRIPT_DIR}/site"
+SITE_DIR="${SCRIPT_DIR}/_site"
+
+cd "$SCRIPT_DIR"
+npm run build
 
 for file in index.html about.html css/site.css; do
     if [[ ! -f "${SITE_DIR}/${file}" ]]; then

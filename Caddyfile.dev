@@ -1,6 +1,6 @@
 # Local preview: caddy run --config Caddyfile.dev  ->  http://localhost:8090
 :8090 {
-	root * site
+	root * _site
 	encode gzip
 	# Old ASP.NET site also answered /about/ and /home
 	@trailing path_regexp trailing ^(/.+)/$
