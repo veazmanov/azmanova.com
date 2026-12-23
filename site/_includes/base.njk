@@ -15,6 +15,19 @@
     <title>{{ title | safe }}</title>
 {% if description %}    <meta name="description" content="{{ description | safe }}">
 {% endif %}    {% if page.url != "/404.html" %}<link rel="canonical" href="https://www.azmanova.com{{ here | urlencode | replace('%2F', '/') }}">{% endif %}
+{#- Link previews (LinkedIn, X, WhatsApp, Slack...): a page's own image if it
+    has one (ogImage in front matter, book cover, event poster), else her portrait. #}
+{%- set ogImage = ogImage or (book.cover if book) or (event.image if event) or "/images/people/site-owner/albena-azmanova-3.jpg" %}
+{%- set ogWide = ogImage.indexOf("/images/events/") == 0 %}
+{%- if page.url != "/404.html" %}
+    <meta property="og:site_name" content="Albena Azmanova">
+    <meta property="og:type" content="{{ 'book' if book else 'website' }}">
+    <meta property="og:title" content="{{ title | replace(r/ · Albena Azmanova$/, '') | safe }}">
+{% if description %}    <meta property="og:description" content="{{ description | safe }}">
+{% endif %}    <meta property="og:url" content="https://www.azmanova.com{{ here | urlencode | replace('%2F', '/') }}">
+    <meta property="og:image" content="https://www.azmanova.com{{ ogImage | urlencode | replace('%2F', '/') }}">
+    <meta name="twitter:card" content="{{ 'summary_large_image' if ogWide else 'summary' }}">
+{%- endif %}
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
