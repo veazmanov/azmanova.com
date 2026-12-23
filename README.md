@@ -52,21 +52,64 @@ Most content is data in `site/_data/`, one entry per item, newest first:
 
     ./deploy.sh   # builds and syncs _site/ to hetzner:~/html/azmanova
 
-Caddy site block to add to caddy-config:
+Caddy config for caddy-config (`Caddyfile.dev` is the same rules for local
+testing). `www.azmanova.com` is the main address because the sitemap,
+canonical links and JSON-LD use it:
 
-    azmanova.vjbe.net {
-    	root * /home/elgersmav/html/azmanova
-    	encode gzip
+    (azmanova) {
+    	root * {args[0]}
+    	encode zstd gzip
+
+    	# Old ASP.NET site also answered /about/ and /home
     	@trailing path_regexp trailing ^(/.+)/$
     	redir @trailing {re.trailing.1} permanent
     	redir /home / permanent
+
+    	# Old IIS site ignored case: /About -> /about
+    	map {path} {lower_path} {
+    		~(?i)^/about$ /about
+    		~(?i)^/research$ /research
+    		~(?i)^/books$ /books
+    		~(?i)^/events$ /events
+    		~(?i)^/commentaries$ /commentaries
+    		~(?i)^/articles-and-book-chapters$ /articles-and-book-chapters
+    		default ""
+    	}
+    	@uppercase expression `{lower_path} != "" && {lower_path} != {path}`
+    	redir @uppercase {lower_path} permanent
+
+    	# CSS/JS/fonts are linked with ?v=YYYYMMDD (font files are renamed if changed)
     	@versioned path /css/* /js/* /fonts/*
-    	header @versioned Cache-Control "public, max-age=31536000"
+    	header @versioned Cache-Control "public, max-age=31536000, immutable"
     	@media path /images/* /documents/* /favicon.ico
     	header @media Cache-Control "public, max-age=2592000"
+    	header {
+    		X-Content-Type-Options nosniff
+    		Referrer-Policy strict-origin-when-cross-origin
+    	}
+
+    	# Old ASP.NET URLs have no extension: /about -> about.html
     	try_files {path} {path}.html {path}/index.html
     	file_server
+
+    	handle_errors 404 {
+    		root * {args[0]}
+    		rewrite * /404.html
+    		file_server
+    	}
     }
 
-When it goes live on the real domain, also redirect `www.azmanova.com` →
-`azmanova.com` (or the reverse; the sitemap and JSON-LD use `www`).
+    azmanova.vjbe.net {
+    	import azmanova /home/elgersmav/html/azmanova
+    	# Preview copy: keep it out of search results
+    	header X-Robots-Tag "noindex"
+    }
+
+    # Add these two only once azmanova.com's DNS points at this server,
+    # or Caddy keeps failing to get certificates for them.
+    www.azmanova.com {
+    	import azmanova /home/elgersmav/html/azmanova
+    }
+    azmanova.com {
+    	redir https://www.azmanova.com{uri} permanent
+    }

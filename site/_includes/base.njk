@@ -14,7 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ title | safe }}</title>
 {% if description %}    <meta name="description" content="{{ description | safe }}">
-{% endif %}    <meta name="color-scheme" content="light dark">
+{% endif %}    {% if page.url != "/404.html" %}<link rel="canonical" href="https://www.azmanova.com{{ here | urlencode | replace('%2F', '/') }}">{% endif %}
+    <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
 {% include "metadata" + page.filePathStem + ".njk" ignore missing %}    <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">

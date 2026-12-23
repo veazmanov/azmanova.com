@@ -1,17 +1,44 @@
 # Local preview: caddy run --config Caddyfile.dev  ->  http://localhost:8090
+# Keep in step with the production block in README.md.
 :8090 {
 	root * _site
-	encode gzip
+	encode zstd gzip
+
 	# Old ASP.NET site also answered /about/ and /home
 	@trailing path_regexp trailing ^(/.+)/$
 	redir @trailing {re.trailing.1} permanent
 	redir /home / permanent
-	# CSS/JS links carry ?v=YYYYMMDD, so they can be cached for a year
-	@versioned path /css/* /js/*
-	header @versioned Cache-Control "public, max-age=31536000"
+
+	# Old IIS site ignored case: /About -> /about
+	map {path} {lower_path} {
+		~(?i)^/about$ /about
+		~(?i)^/research$ /research
+		~(?i)^/books$ /books
+		~(?i)^/events$ /events
+		~(?i)^/commentaries$ /commentaries
+		~(?i)^/articles-and-book-chapters$ /articles-and-book-chapters
+		default ""
+	}
+	@uppercase expression `{lower_path} != "" && {lower_path} != {path}`
+	redir @uppercase {lower_path} permanent
+
+	# CSS/JS/fonts are linked with ?v=YYYYMMDD (font files are renamed if changed)
+	@versioned path /css/* /js/* /fonts/*
+	header @versioned Cache-Control "public, max-age=31536000, immutable"
 	@media path /images/* /documents/* /favicon.ico
 	header @media Cache-Control "public, max-age=2592000"
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
 	# Old ASP.NET URLs have no extension: /about -> about.html
 	try_files {path} {path}.html {path}/index.html
 	file_server
+
+	handle_errors 404 {
+		root * _site
+		rewrite * /404.html
+		file_server
+	}
 }
