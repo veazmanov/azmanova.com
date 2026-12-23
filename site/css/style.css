@@ -204,3 +204,5 @@ details.abstract p { margin: .5rem 0 0; color: var(--ink-soft); }
 @media (max-width: 760px) {
   .book-head .aside { order: -1; max-width: 9rem; }
 }
+.press-photos { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); font-size: .95rem; }
+.press-photos img { width: 100%; border-radius: 3px; margin-bottom: .5rem; }
