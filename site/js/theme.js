@@ -12,7 +12,7 @@
   }
   function label() {
     var next = current() === "dark" ? "Light" : "Dark";
-    button.textContent = next;
+    button.textContent = next + " mode";
     button.setAttribute("aria-label", "Switch to " + next.toLowerCase() + " mode");
   }
 
