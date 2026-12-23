@@ -17,7 +17,7 @@ SITE_DIR="${SCRIPT_DIR}/_site"
 cd "$SCRIPT_DIR"
 npm run build
 
-for file in index.html about.html css/site.css; do
+for file in index.html about.html css/style.css fonts/fonts.css; do
     if [[ ! -f "${SITE_DIR}/${file}" ]]; then
         echo "Error: missing local file: ${SITE_DIR}/${file}" >&2
         exit 1
