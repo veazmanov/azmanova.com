@@ -1,0 +1,10 @@
+{#- One video. Expects `v`, an entry of site/_data/videos.json. -#}
+<li class="entry">
+    <div class="when">{{ v.date | eventDate(v.date, "medium") if v.date }}</div>
+    <div>
+        <div class="title"><a href="{{ v.url }}">{{ v.title | escape }}</a></div>
+        {%- if v.subtitle %}<div class="sub">{{ v.subtitle | safe }}</div>{% endif %}
+        {%- if v.description %}<div class="sub">{{ v.description | safe }}</div>{% endif %}
+        {%- if v.people %}<div class="meta people">{{ v.people | safe }}</div>{% endif %}
+    </div>
+</li>

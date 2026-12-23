@@ -1,0 +1,25 @@
+{#- One publication. Expects `p`, an entry of site/_data/articles.json or commentaries.json. -#}
+<li class="entry" id="{{ p.id }}">
+    <div class="when">{{ p.published if showYear else (p.published | withoutYear) }}</div>
+    <div>
+        <div class="title">{% if p.url %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{{ p.title | safe }}{% endif %}</div>
+        {%- if p.note %}
+        <div class="sub">{{ p.note | safe }}</div>
+        {%- endif %}
+        {%- if p.coauthors %}
+        <div class="sub">{{ p.coauthors | safe }}</div>
+        {%- endif %}
+        <div class="meta">
+            {%- if p.inVolume %}{{ p.inVolume | safe }}. {% endif %}
+            {%- if p.venue %}<i>{{ p.venue | safe }}</i>{% endif %}
+            {%- if p.volume %} {{ p.volume }}{% if p.issue %}({{ p.issue }}){% endif %}{% endif %}
+            {%- if p.pages %}{% if p.volume %}: {{ p.pages }}{% elif r/[-–]/.test(p.pages) %}, pp. {{ p.pages }}{% else %}, {{ p.pages }} pp.{% endif %}{% endif %}
+        </div>
+        {%- if p.abstract and not teaser %}
+        <details class="abstract">
+            <summary>Abstract</summary>
+            <p>{{ p.abstract | safe }}</p>
+        </details>
+        {%- endif %}
+    </div>
+</li>

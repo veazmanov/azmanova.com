@@ -1,31 +1,25 @@
 ---
 title: "Past and Upcoming Conferences, Interviews &amp; Public Lectures"
 description: "Albena Azmanova engages in a wide range of conferences, public lectures, social events and political consultations."
-section: "events"
 ---
 {#- Events live in site/_data/events.json; each also gets a page from site/events/event.njk. -#}
 {%- set years = events | eventsByYear %}
-    <!-- Content -->
-    <main id="content">
-<section class="container">
-    <h1 class="h3 font-weight-semi-bold pt-3">Events</h1>
-    <p class="text-muted mb-2">Conferences, public lectures and interviews.</p>
+<h1>Events</h1>
+<p class="page-intro">Conferences, public lectures and interviews, {{ (years | last)[0] }}–{{ (years | first)[0] }}.</p>
 
-    <nav class="event-years font-size-1 mb-3" aria-label="Jump to year">
-        {%- for year, items in years %}
-        <a href="#y{{ year }}">{{ year }}</a>
-        {%- endfor %}
-    </nav>
-
+<nav class="year-nav" aria-label="Jump to year">
     {%- for year, items in years %}
-    <section aria-labelledby="y{{ year }}">
-        <h2 id="y{{ year }}" class="event-year h5 font-weight-semi-bold">{{ year }}</h2>
-        <ol class="list-unstyled mb-0">
-            {%- for ev in items %}
-                {%- include "event-row.njk" %}
-            {%- endfor %}
-        </ol>
-    </section>
+    <a href="#y{{ year }}">{{ year }}</a>
     {%- endfor %}
+</nav>
+
+{%- for year, items in years %}
+<section aria-labelledby="y{{ year }}">
+    <h2 id="y{{ year }}" class="year">{{ year }}</h2>
+    <ol class="entries">
+        {%- for ev in items %}
+        {% include "event-row.njk" %}
+        {%- endfor %}
+    </ol>
 </section>
-    </main>
+{%- endfor %}

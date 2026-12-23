@@ -16,19 +16,32 @@ instead of running the Eleventy preview server.
 
 ## Editing
 
-- Edit the Nunjucks pages in `site/`. Front matter controls the title,
-  description, active navigation section, breadcrumbs and optional scripts.
-- Edit shared markup in `site/_includes/base.njk`. Page-specific JSON-LD
-  lives under `site/_includes/metadata/` at the matching relative path.
+Most content is data in `site/_data/`, one entry per item, newest first:
+
+| File | Listed on | Own page |
+| --- | --- | --- |
+| `events.json` | `/events`, home page | `/events/<slug>` (`site/events/event.njk`) |
+| `books.json` | `/books` | `/books/<slug>` (`site/books/book.njk`) |
+| `articles.json` | `/articles-and-book-chapters`, home page | — |
+| `commentaries.json` | `/commentaries`, home page | — |
+| `videos.json` | book and book-launch pages | — |
+
+- To add an item, copy an entry and edit it; give events and books a unique
+  `slug`. Text fields may contain HTML (`<i>`, links). `schema` is the
+  item's JSON-LD for search engines.
+- An event whose `url` is a page on this site (e.g. `/events/book-launch`)
+  links there and gets no generated page.
+- Prose pages (`index`, `about`, `research`, `events/book-launch`) are plain
+  Nunjucks in `site/`. Layout, header, footer and dark-mode toggle are in
+  `site/_includes/base.njk`; list rows are `site/_includes/*-row.njk`.
+- Styles are one file, `site/css/style.css`; colours are CSS variables with
+  a dark set. Source Serif 4 is self-hosted in `site/fonts/`.
+- Page-specific JSON-LD lives under `site/_includes/metadata/` at the
+  matching relative path. `site/sitemap.njk` lists every page automatically.
 - Eleventy writes `site/about.njk` to `_site/about.html`, served at `/about`.
-  `site/sitemap.njk` lists every page automatically.
-- Events live in `site/_data/events.json`, newest first. Each entry is
-  listed on `/events` and gets its own page at `/events/<slug>`, built by
-  `site/events/event.njk`. To add an event, copy an entry and give it a
-  unique `slug`; `schema` is its JSON-LD for search engines.
 - Assets are copied unchanged. Paths are case-sensitive, including
   `/documents/Events/`. Bump `assetVersion` in `eleventy.config.js` after
-  CSS or JS changes because Caddy caches those files for a year.
+  CSS, JS or font changes because Caddy caches those files for a year.
 
 ## Deploy
 
@@ -42,7 +55,7 @@ Caddy site block to add to caddy-config:
     	@trailing path_regexp trailing ^(/.+)/$
     	redir @trailing {re.trailing.1} permanent
     	redir /home / permanent
-    	@versioned path /css/* /js/*
+    	@versioned path /css/* /js/* /fonts/*
     	header @versioned Cache-Control "public, max-age=31536000"
     	@media path /images/* /documents/* /favicon.ico
     	header @media Cache-Control "public, max-age=2592000"

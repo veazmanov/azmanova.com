@@ -1,0 +1,96 @@
+---
+pagination:
+  data: books
+  size: 1
+  alias: book
+  addAllPagesToCollections: true
+permalink: "books/{{ book.slug }}.html"
+parentSection: "Books"
+eleventyComputed:
+  title: "{{ book.title | escape }}{% if book.subtitle %}: {{ book.subtitle | escape }}{% endif %}"
+  description: "{{ book.description_meta | safe if book.description_meta else (book.description | first | striptags | truncate(300) | replace('\"', '&quot;') | safe) }}"
+---
+{#- One page per entry in site/_data/books.json. Edit books there, not here. -#}
+{%- set relatedVideos = videos | pick("id", book.relatedVideos) %}
+{%- set relatedEvents = events | pick("slug", book.relatedEvents) %}
+<article class="detail book-head">
+    <div>
+        <h1>{{ book.title | escape }}</h1>
+        {%- if book.subtitle %}
+        <p class="subtitle">{{ book.subtitle | escape }}</p>
+        {%- endif %}
+        {%- if book.contributors %}
+        <p class="muted">{{ book.contributors | safe }}</p>
+        {%- endif %}
+        <dl class="facts">
+            <dt>Publisher</dt>
+            <dd>{% if book.url %}<a href="{{ book.url }}">{{ book.publisher | escape }}</a>{% else %}{{ book.publisher | escape }}{% endif %}{% if book.series %} ({{ book.series | escape }}){% endif %}</dd>
+            <dt>Year</dt>
+            <dd>{{ book.year }}</dd>
+        </dl>
+        {%- for para in book.description %}
+        <p{% if loop.first %} class="lead"{% endif %}>{{ para | safe }}</p>
+        {%- endfor %}
+        {%- if book.awards.length or book.reviews.length or relatedVideos.length or relatedEvents.length %}
+        <nav class="on-page" aria-label="On this page">
+            {%- if book.awards.length %}<a href="#awards">Awards</a>{% endif %}
+            {%- if book.reviews.length %}<a href="#reviews">Reviews</a>{% endif %}
+            {%- if relatedVideos.length %}<a href="#videos">Videos</a>{% endif %}
+            {%- if relatedEvents.length %}<a href="#events">Events</a>{% endif %}
+        </nav>
+        {%- endif %}
+    </div>
+    {%- if book.cover %}
+    <div class="aside">
+        {% if book.url %}<a href="{{ book.url }}">{% endif %}<img width="600" height="910" src="{{ book.cover }}" alt="Cover of {{ book.title | escape }}">{% if book.url %}</a>{% endif %}
+    </div>
+    {%- endif %}
+</article>
+
+{%- if book.awards.length %}
+<section class="prose" aria-labelledby="awards">
+    <h2 id="awards">Awards</h2>
+    <ul class="awards">
+        {%- for a in book.awards %}
+        <li>{{ a | safe }}</li>
+        {%- endfor %}
+    </ul>
+</section>
+{%- endif %}
+
+{%- if book.reviews.length %}
+<section class="prose" aria-labelledby="reviews">
+    <h2 id="reviews">Reviews</h2>
+    {%- for r in book.reviews %}
+    <figure class="review">
+        <blockquote><p>{{ r.quote | safe }}</p></blockquote>
+        {%- if r.by or r.date %}
+        <figcaption>{{ r.by | safe }}{% if r.by and r.date %}, {% endif %}{{ r.date }}</figcaption>
+        {%- endif %}
+    </figure>
+    {%- endfor %}
+</section>
+{%- endif %}
+
+{%- if relatedVideos.length %}
+<section aria-labelledby="videos">
+    <h2 id="videos">Videos</h2>
+    <ol class="entries">
+        {%- for v in relatedVideos %}
+        {% include "video-row.njk" %}
+        {%- endfor %}
+    </ol>
+</section>
+{%- endif %}
+
+{%- if relatedEvents.length %}
+<section aria-labelledby="events">
+    <h2 id="events">Events</h2>
+    <ol class="entries">
+        {%- set dateStyle = "medium" %}
+        {%- for ev in relatedEvents %}
+        {% include "event-row.njk" %}
+        {%- endfor %}
+    </ol>
+</section>
+{%- endif %}

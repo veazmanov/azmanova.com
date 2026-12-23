@@ -1,9 +1,9 @@
 module.exports = function (eleventyConfig) {
-  for (const asset of ["css", "js", "images", "documents", "favicon.ico", "robots.txt"]) {
+  for (const asset of ["css", "js", "fonts", "images", "documents", "favicon.ico", "robots.txt"]) {
     eleventyConfig.addPassthroughCopy("site/" + asset);
   }
 
-  eleventyConfig.addGlobalData("assetVersion", "20261223b");
+  eleventyConfig.addGlobalData("assetVersion", "20261224");
 
   // Events: dates are "YYYY-MM-DD" strings in site/_data/events.json.
   const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -28,6 +28,25 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("latestEvents", (events, n) =>
     [...events].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, n));
 
+  // Publications: "published" is free text such as "2025", "Apr 2025",
+  // "15 Apr, 2025" or "Spring 2021". The year is its last four digits.
+  const pubYear = (p) => (String(p.published).match(/(\d{4})(?!.*\d{4})/) || [, "Undated"])[1];
+  eleventyConfig.addFilter("pubsByYear", (pubs) => {
+    const years = new Map();
+    for (const p of pubs) {
+      const y = pubYear(p);
+      if (!years.has(y)) years.set(y, []);
+      years.get(y).push(p);
+    }
+    return [...years].sort((a, b) => (b[0] === "Undated") - (a[0] === "Undated") || b[0].localeCompare(a[0]));
+  });
+  eleventyConfig.addFilter("withoutYear", (s) =>
+    String(s || "").replace(/,?\s*\d{4}\s*$/, "").trim());
+  // Look items up by a key, in the order given: videos | pick("id", ["abc", "def"])
+  eleventyConfig.addFilter("pick", (list, key, values) =>
+    (values || []).map((v) => list.find((x) => x[key] === v)).filter(Boolean));
+  eleventyConfig.addFilter("latestPubs", (pubs, n) => pubs.slice(0, n));
+
   // [[year, [events newest first]], ...] with the newest year first
   eleventyConfig.addFilter("eventsByYear", (events) => {
     const years = new Map();
@@ -39,6 +58,9 @@ module.exports = function (eleventyConfig) {
     return [...years];
   });
   eleventyConfig.addGlobalData("layout", "base.njk");
+  // Events that have their own hand-made page (url "/events/...") get no generated page.
+  eleventyConfig.addGlobalData("eventPages", () =>
+    require("./site/_data/events.json").filter((e) => !String(e.url).startsWith("/events/")));
   eleventyConfig.addGlobalData("permalink", "{{ page.filePathStem }}.html");
 
   eleventyConfig.setServerOptions({

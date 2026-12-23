@@ -1,71 +1,65 @@
 ---
 pagination:
-  data: events
+  data: eventPages
   size: 1
   alias: event
   addAllPagesToCollections: true
 permalink: "events/{{ event.slug }}.html"
-section: "events"
 parentSection: "Events"
 eleventyComputed:
-  title: "{{ event.title | escape }}"
+  title: "{{ event.title | escape }} · Albena Azmanova"
   description: "{{ (event.subtitle or event.description or event.title) | striptags | truncate(300) | replace('\"', '&quot;') | safe }}"
 ---
 {#- One page per entry in site/_data/events.json. Edit events there, not here. -#}
-    <!-- Content -->
-    <main id="content">
-<article class="container py-3">
-    <div class="row">
-        <div class="col-lg-8">
-            <span class="badge badge-success">{{ event.type }}</span>
-            <h1 class="h3 font-weight-semi-bold mt-2 mb-1">{{ event.title | escape }}</h1>
-            {%- if event.subtitle %}
-            <p class="h6 font-weight-normal mb-3">{{ event.subtitle | safe }}</p>
-            {%- endif %}
+<article class="detail">
+    <div>
+        <p class="label">{{ event.type }}</p>
+        <h1>{{ event.title | escape }}</h1>
+        {%- if event.subtitle %}
+        <p class="lead">{{ event.subtitle | safe }}</p>
+        {%- endif %}
 
-            <dl class="event-facts font-size-1">
-                <dt>Date</dt>
-                <dd>{{ event.startDate | eventDate(event.endDate, "long") }}</dd>
-                {%- if event.location.length %}
-                <dt>Location</dt>
-                <dd>{{ event.location | join(", ") | escape }}</dd>
-                {%- endif %}
-                {%- if event.organizers %}
-                <dt>Organized by</dt>
-                <dd>{{ event.organizers | safe }}</dd>
-                {%- endif %}
-                {%- if event.url %}
-                <dt>Event page</dt>
-                <dd><a href="{{ event.url }}" target="_blank" rel="noopener">{{ event.url | replace(r/^https?:\/\/(www\.)?/, "") | replace(r/[\/?].*$/, "") }}</a></dd>
-                {%- endif %}
-            </dl>
-
-            {%- if event.people %}
-            <p class="text-muted font-italic">{{ event.people | safe }}</p>
+        <dl class="facts">
+            <dt>Date</dt>
+            <dd>{{ event.startDate | eventDate(event.endDate, "long") }}</dd>
+            {%- if event.location.length %}
+            <dt>Location</dt>
+            <dd>{{ event.location | join(", ") | escape }}</dd>
             {%- endif %}
-
-            {%- if event.video %}
-            <div class="embed-responsive embed-responsive-16by9 mb-3">
-                <iframe class="embed-responsive-item" src="{{ event.video }}" title="{{ event.title | escape }}" loading="lazy"
-                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
+            {%- if event.organizers %}
+            <dt>Organized by</dt>
+            <dd>{{ event.organizers | safe }}</dd>
             {%- endif %}
-
-            {%- if event.description %}
-            <div class="event-description mb-3">{{ event.description | safe }}</div>
+            {%- if event.url %}
+            <dt>Event page</dt>
+            <dd><a href="{{ event.url }}">{{ event.url | replace(r/^https?:\/\/(www\.)?/, "") | replace(r/[\/?].*$/, "") }}</a></dd>
             {%- endif %}
-        </div>
-        {%- if event.image %}
-        <div class="col-lg-4">
-            <img class="img-fluid rounded mb-3" width="540" height="300" src="{{ event.image }}" alt="">
+        </dl>
+
+        {%- if event.people %}
+        <p class="people">{{ event.people | safe }}</p>
+        {%- endif %}
+
+        {%- if event.video %}
+        <div class="video">
+            <iframe src="{{ event.video }}" title="{{ event.title | escape }}" loading="lazy"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         {%- endif %}
-    </div>
 
-    <nav class="event-pager d-flex justify-content-between font-size-1 border-top pt-3" aria-label="More events">
-        <span>{% if pagination.href.previous %}<a href="{{ pagination.href.previous | replace('.html', '') }}">&larr; Newer event</a>{% endif %}</span>
-        <a href="/events">All events</a>
-        <span>{% if pagination.href.next %}<a href="{{ pagination.href.next | replace('.html', '') }}">Older event &rarr;</a>{% endif %}</span>
-    </nav>
+        {%- if event.description %}
+        <div class="prose">{{ event.description | safe }}</div>
+        {%- endif %}
+    </div>
+    {%- if event.image %}
+    <div class="aside">
+        <img width="540" height="300" src="{{ event.image }}" alt="">
+    </div>
+    {%- endif %}
 </article>
-    </main>
+
+<nav class="pager" aria-label="More events">
+    <span>{% if pagination.href.previous %}<a href="{{ pagination.href.previous | replace('.html', '') }}">&larr; Newer event</a>{% endif %}</span>
+    <a href="/events">All events</a>
+    <span>{% if pagination.href.next %}<a href="{{ pagination.href.next | replace('.html', '') }}">Older event &rarr;</a>{% endif %}</span>
+</nav>

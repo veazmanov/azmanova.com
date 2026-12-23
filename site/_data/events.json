@@ -5050,7 +5050,7 @@
     }
   },
   {
-    "slug": "book-launch-2020-2",
+    "slug": "book-launch",
     "title": "Book Launch",
     "type": "Event",
     "subtitle": "&#x27;Capitalism on Edge&#x27;",
@@ -5103,7 +5103,7 @@
       "startDate": "2020-02-06T19:00:00+02:00",
       "endDate": "2020-02-06T21:00:00+02:00",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "url": "https://www.azmanova.com/events/book-launch-2020-2"
+      "url": "https://www.azmanova.com/events/book-launch"
     }
   },
   {
