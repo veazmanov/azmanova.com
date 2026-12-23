@@ -40,13 +40,13 @@ Most content is data in `site/_data/`, one entry per item, newest first:
   Nunjucks in `site/`. Layout, header, footer and dark-mode toggle are in
   `site/_includes/base.njk`; list rows are `site/_includes/*-row.njk`.
 - Styles are one file, `site/css/style.css`; colours are CSS variables with
-  a dark set. Source Serif 4 is self-hosted in `site/fonts/`.
+  a dark set. Text uses fonts already on the device (Charter, Georgia).
 - Page-specific JSON-LD lives under `site/_includes/metadata/` at the
   matching relative path. `site/sitemap.njk` lists every page automatically.
 - Eleventy writes `site/about.njk` to `_site/about.html`, served at `/about`.
 - Assets are copied unchanged. Paths are case-sensitive, including
   `/documents/Events/`. Bump `assetVersion` in `eleventy.config.js` after
-  CSS, JS or font changes because Caddy caches those files for a year.
+  CSS or JS changes because Caddy caches those files for a year.
 
 ## Deploy
 

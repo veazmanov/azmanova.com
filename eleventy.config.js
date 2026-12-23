@@ -1,9 +1,9 @@
 module.exports = function (eleventyConfig) {
-  for (const asset of ["css", "js", "fonts", "images", "documents", "favicon.ico", "robots.txt"]) {
+  for (const asset of ["css", "js", "images", "documents", "favicon.ico", "robots.txt"]) {
     eleventyConfig.addPassthroughCopy("site/" + asset);
   }
 
-  eleventyConfig.addGlobalData("assetVersion", "20261224b");
+  eleventyConfig.addGlobalData("assetVersion", "20261224c");
 
   // Events: dates are "YYYY-MM-DD" strings in site/_data/events.json.
   const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
