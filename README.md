@@ -29,6 +29,11 @@ Most content is data in `site/_data/`, one entry per item, newest first:
 - To add an item, copy an entry and edit it; give events and books a unique
   `slug`. Text fields may contain HTML (`<i>`, links). `schema` is the
   item's JSON-LD for search engines.
+- To add an event, copy `templates/event.json` into `events.json` (any
+  position; lists and pages sort by date). Only `slug`, `title`, `type` and
+  `startDate` are required; delete optional fields you don't need. Leave out
+  `schema`: its JSON-LD is generated from the other fields. `type` is one of
+  `Event`, `Public Lecture`, `Interview`; `video` is a YouTube embed URL.
 - An event whose `url` is a page on this site (e.g. `/events/book-launch`)
   links there and gets no generated page.
 - Prose pages (`index`, `about`, `research`, `events/book-launch`) are plain

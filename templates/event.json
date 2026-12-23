@@ -1,0 +1,15 @@
+{
+  "slug": "short-title-in-lowercase-with-dashes",
+  "title": "Title of the Talk",
+  "type": "Public Lecture",
+  "subtitle": "Optional subtitle, e.g. Keynote at the XYZ Conference",
+  "startDate": "2027-03-15",
+  "endDate": "2027-03-16",
+  "location": ["Venue", "City, Country"],
+  "url": "https://organiser.example/event-page",
+  "organizers": "<a href=\"https://organiser.example/\">Organiser Name</a>",
+  "people": "<span>With </span><a href=\"https://example.org/person\">Speaker Name</a>",
+  "description": "One or more sentences. HTML such as <i>italics</i> and <a href=\"https://example.org\">links</a> is allowed.",
+  "image": "/images/events/540x300/file-name.jpg",
+  "video": "https://www.youtube.com/embed/VIDEO_ID"
+}

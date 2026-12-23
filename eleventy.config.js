@@ -24,6 +24,33 @@ module.exports = function (eleventyConfig) {
     return `${dm(s)} – ${dm(e)}${y(e)}`;
   });
 
+  // JSON-LD for an event: its own "schema" if it has one, otherwise built
+  // from its fields, so new events need no hand-written schema.
+  const SITE = "https://www.azmanova.com";
+  const text = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  eleventyConfig.addFilter("eventSchema", (ev) => {
+    if (ev.schema) return ev.schema;
+    const me = { "@type": "Person", name: "Albena Azmanova" };
+    const s = {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      name: ev.title,
+      startDate: ev.startDate,
+      endDate: ev.endDate || ev.startDate,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      url: `${SITE}/events/${ev.slug}`,
+      performer: me,
+    };
+    const description = text(ev.subtitle ? `${ev.subtitle}. ${ev.description}` : ev.description);
+    if (description) s.description = description;
+    if (ev.image) s.image = SITE + ev.image;
+    if (ev.location && ev.location.length)
+      s.location = { "@type": "Place", name: ev.location[0], address: ev.location.join(", ") };
+    if (ev.organizers) s.organizer = { "@type": "Organization", name: text(ev.organizers) };
+    return s;
+  });
+
   // The n most recent events, newest first
   eleventyConfig.addFilter("latestEvents", (events, n) =>
     [...events].sort((a, b) => b.startDate.localeCompare(a.startDate)).slice(0, n));
@@ -60,7 +87,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("layout", "base.njk");
   // Events that have their own hand-made page (url "/events/...") get no generated page.
   eleventyConfig.addGlobalData("eventPages", () =>
-    require("./site/_data/events.json").filter((e) => !String(e.url).startsWith("/events/")));
+    require("./site/_data/events.json")
+      .filter((e) => !String(e.url || "").startsWith("/events/"))
+      .sort((a, b) => b.startDate.localeCompare(a.startDate)));
   eleventyConfig.addGlobalData("permalink", "{{ page.filePathStem }}.html");
 
   eleventyConfig.setServerOptions({
