@@ -1,5 +1,167 @@
 [
   {
+    "id": "2026b",
+    "title": "Ian Shapiro in discussion with Sheri Berman, Stefan Eich, Ian F. Hurd, James Galbraith and Albena Azmanova",
+    "url": "https://doi.org/10.55533/2765-8414.1216",
+    "note": "Recorded online symposium on Shapiro’s <i>After the Fall</i>, 1 June 2026",
+    "coauthors": "",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "4",
+    "issue": "6",
+    "pages": "",
+    "published": "Sep 2026",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Ian Shapiro in discussion with Sheri Berman, Stefan Eich, Ian F. Hurd, James Galbraith and Albena Azmanova",
+      "headline": "Ian Shapiro in discussion with Sheri Berman, Stefan Eich, Ian F. Hurd, James Galbraith and Albena Azmanova",
+      "url": "https://doi.org/10.55533/2765-8414.1216",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol4/iss6/19",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "Ian Shapiro"
+        },
+        {
+          "@type": "Person",
+          "name": "Sheri Berman"
+        },
+        {
+          "@type": "Person",
+          "name": "Stefan Eich"
+        },
+        {
+          "@type": "Person",
+          "name": "Ian F. Hurd"
+        },
+        {
+          "@type": "Person",
+          "name": "James Galbraith"
+        }
+      ],
+      "datePublished": "2026-09-18",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "6",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "4",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2026a",
+    "title": "Hope in the Shadow of Impasse: Analytic Logic vs the Rhetoric of Optimism in Ian Shapiro’s <i>After the Fall</i>",
+    "url": "https://doi.org/10.55533/2765-8414.1207",
+    "note": "Book symposium on Ian Shapiro’s <i>After the Fall</i>",
+    "coauthors": "",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "4",
+    "issue": "6",
+    "pages": "",
+    "published": "Sep 2026",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Hope in the Shadow of Impasse: Analytic Logic vs the Rhetoric of Optimism in Ian Shapiro’s After the Fall",
+      "headline": "Hope in the Shadow of Impasse: Analytic Logic vs the Rhetoric of Optimism in Ian Shapiro’s After the Fall",
+      "url": "https://doi.org/10.55533/2765-8414.1207",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol4/iss6/10",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        }
+      ],
+      "datePublished": "2026-09-16",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "6",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "4",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2025c",
+    "title": "Forty Years after <i>Hegemony and Socialist Strategy</i> (a conversation)",
+    "url": "https://doi.org/10.55533/2765-8414.1151",
+    "note": "",
+    "coauthors": "with Chantal Mouffe",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "4",
+    "issue": "3",
+    "pages": "",
+    "published": "Dec 2025",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Forty Years after Hegemony and Socialist Strategy (a conversation)",
+      "headline": "Forty Years after Hegemony and Socialist Strategy (a conversation)",
+      "url": "https://doi.org/10.55533/2765-8414.1151",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol4/iss3/8",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "Chantal Mouffe"
+        }
+      ],
+      "datePublished": "2025-12-31",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "3",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "4",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "2025b",
     "title": "1989's ambitious pragmatism: Lessons for fighting autocratic capitalism today",
     "url": "https://www.taylorfrancis.com/books/edit/10.4324/9781003225188/velvet-capitalism-crisis-liberal-democracy-petr-drul%C3%A1k-petr-agha?refId=2a0b87ab-cb07-417d-ba99-90251417f6da&context=ubx",
@@ -103,6 +265,148 @@
         }
       },
       "pageStart": "245–252"
+    }
+  },
+  {
+    "id": "2024c",
+    "title": "Radical Politics Facing the ‘Emancipation Paradox’",
+    "url": "https://doi.org/10.55533/2765-8414.1116",
+    "note": "Symposium: Thinking Capitalism in the 21st Century",
+    "coauthors": "",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "3",
+    "issue": "3",
+    "pages": "",
+    "published": "Dec 2024",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Radical Politics Facing the ‘Emancipation Paradox’",
+      "headline": "Radical Politics Facing the ‘Emancipation Paradox’",
+      "url": "https://doi.org/10.55533/2765-8414.1116",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol3/iss3/5",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        }
+      ],
+      "datePublished": "2024-12-30",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "3",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "3",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2024b",
+    "title": "Introducing the Radical Critical Theory Circle’s Symposium “Thinking Capitalism in the 21st Century”",
+    "url": "https://doi.org/10.55533/2765-8414.1125",
+    "note": "Introduction to the symposium",
+    "coauthors": "",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "3",
+    "issue": "3",
+    "pages": "",
+    "published": "Dec 2024",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Introducing the Radical Critical Theory Circle’s Symposium “Thinking Capitalism in the 21st Century”",
+      "headline": "Introducing the Radical Critical Theory Circle’s Symposium “Thinking Capitalism in the 21st Century”",
+      "url": "https://doi.org/10.55533/2765-8414.1125",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol3/iss3/4",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        }
+      ],
+      "datePublished": "2024-12-30",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "3",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "3",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2024a",
+    "title": "The Left Must Rediscover Free Speech and Academic Freedom",
+    "url": "https://doi.org/10.55533/2765-8414.1093",
+    "note": "",
+    "coauthors": "with Enzo Rossi",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "3",
+    "issue": "1",
+    "pages": "",
+    "published": "Apr 2024",
+    "abstract": "The conflict in Gaza has brought to a boil the systematic threat to academic freedom and freedom of speech in Western liberal democracies. This neo-McCarthyism can only be countered by a united front not only within the Left, but across the left-right ideological divide.",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "The Left Must Rediscover Free Speech and Academic Freedom",
+      "headline": "The Left Must Rediscover Free Speech and Academic Freedom",
+      "url": "https://doi.org/10.55533/2765-8414.1093",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol3/iss1/7",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "Enzo Rossi"
+        }
+      ],
+      "datePublished": "2024-04-26",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "1",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "3",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
     }
   },
   {
@@ -212,6 +516,76 @@
     }
   },
   {
+    "id": "2022e",
+    "title": "Comments to Magun’s and Yudin’s papers",
+    "url": "https://doi.org/10.55533/2765-8414.1043",
+    "note": "Joint commentary",
+    "coauthors": "with Paul Apostolidis, Darin Barney, Gal Kirn, Enzo Rossi, Paul Passavant and David Strecker",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "1",
+    "issue": "4",
+    "pages": "",
+    "published": "Dec 2022",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Comments to Magun’s and Yudin’s papers",
+      "headline": "Comments to Magun’s and Yudin’s papers",
+      "url": "https://doi.org/10.55533/2765-8414.1043",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol1/iss4/3",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "Paul Apostolidis"
+        },
+        {
+          "@type": "Person",
+          "name": "Darin Barney"
+        },
+        {
+          "@type": "Person",
+          "name": "Gal Kirn"
+        },
+        {
+          "@type": "Person",
+          "name": "Enzo Rossi"
+        },
+        {
+          "@type": "Person",
+          "name": "Paul Passavant"
+        },
+        {
+          "@type": "Person",
+          "name": "David Strecker"
+        }
+      ],
+      "datePublished": "2022-12-30",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "4",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "1",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "2022a",
     "title": "Review Symposium: Capitalism on Edge - How Fighting Precarity Can Achieve Radical Change Without Crisis or Utopia",
     "url": "https://www.tandfonline.com/doi/full/10.1080/14409917.2022.2104083",
@@ -253,6 +627,152 @@
         "logo": {
           "@type": "ImageObject",
           "url": "https://www.azmanova.com/images/publishers/600x60/taylor-and-francis-logo.png"
+        }
+      }
+    }
+  },
+  {
+    "id": "2022d",
+    "title": "Six Ways to Misunderstand Precarity: Reflections on Social Angst and Its Political Offspring",
+    "url": "https://doi.org/10.55533/2765-8414.1033",
+    "note": "",
+    "coauthors": "",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "1",
+    "issue": "3",
+    "pages": "",
+    "published": "Aug 2022",
+    "abstract": "These reflections develop a comprehensive conceptualization of precarity as a condition of politically and systemically generated economic and social vulnerability caused by insecurity of livelihoods – a form of disempowerment, experienced as incapacity to cope, itself rooted in a misalignment between responsibility and power. Precarity, thus understood, is a transversal social injustice cutting across differences in social class, education, employment, and income. It harms people’s material and psychological welfare and hampers society’s capacity to manage adversity and govern itself.<br>The article elaborates on the above conceptualization by addressing six fallacies in debates on precarity:<br>1: “There is nothing particularly new about insecurity”;<br>2: “There is nothing particularly bad about insecurity”;<br>3: “The cure of precarity is certainty and stability, this is best achieved by an autocratic rule”;<br>4. “Only the poor and the exploited are truly precarious”;<br>5. “Fighting poverty and inequality is sufficient to eliminate precarity”;<br>6. “The precarity of the rich is not important”.",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Six Ways to Misunderstand Precarity: Reflections on Social Angst and Its Political Offspring",
+      "headline": "Six Ways to Misunderstand Precarity: Reflections on Social Angst and Its Political Offspring",
+      "url": "https://doi.org/10.55533/2765-8414.1033",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol1/iss3/2",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        }
+      ],
+      "datePublished": "2022-08-19",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "3",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "1",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2022c",
+    "title": "Decolonizing the Western Mind (a conversation)",
+    "url": "https://doi.org/10.54718/LBEI1350",
+    "note": "",
+    "coauthors": "with Gurminder K. Bhambra",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "1",
+    "issue": "2",
+    "pages": "",
+    "published": "May 2022",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Decolonizing the Western Mind (a conversation)",
+      "headline": "Decolonizing the Western Mind (a conversation)",
+      "url": "https://doi.org/10.54718/LBEI1350",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol1/iss2/6",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "Gurminder K. Bhambra"
+        }
+      ],
+      "datePublished": "2022-05-05",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "2",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "1",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "2022b",
+    "title": "Introduction to the Special Issue on Race and Capitalism",
+    "url": "https://doi.org/10.54718/ARYB5594",
+    "note": "Editors’ introduction",
+    "coauthors": "with James Chamberlain",
+    "inVolume": "",
+    "venue": "Emancipations: A Journal of Critical Social Analysis",
+    "volume": "1",
+    "issue": "2",
+    "pages": "",
+    "published": "May 2022",
+    "abstract": "",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "Introduction to the Special Issue on Race and Capitalism",
+      "headline": "Introduction to the Special Issue on Race and Capitalism",
+      "url": "https://doi.org/10.54718/ARYB5594",
+      "mainEntityOfPage": "https://scholarsjunction.msstate.edu/emancipations/vol1/iss2/1",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Albena Azmanova"
+        },
+        {
+          "@type": "Person",
+          "name": "James Chamberlain"
+        }
+      ],
+      "datePublished": "2022-05-05",
+      "inLanguage": {
+        "@type": "Language",
+        "name": "English"
+      },
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "2",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "1",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Emancipations: A Journal of Critical Social Analysis",
+            "issn": "2765-8414"
+          }
         }
       }
     }
